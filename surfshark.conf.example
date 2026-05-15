@@ -1,0 +1,14 @@
+#
+# Example Surfshark WireGuard configuration template.
+# Replace every placeholder with values from Surfshark manual setup,
+# or copy your downloaded config to ./surfshark.conf instead.
+#
+[Interface]
+Address = <insert_your_assigned_address_here>
+PrivateKey = <insert_your_private_key_here>
+DNS = <insert_dns_servers_here>
+
+[Peer]
+PublicKey = <insert_surfshark_public_key_here>
+AllowedIPs = 0.0.0.0/0
+Endpoint = <insert_surfshark_endpoint_here>:51820

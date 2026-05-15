@@ -1,0 +1,6 @@
+.DS_Store
+bin/
+tmp/
+*.conf
+!wireproxy.conf
+!surfshark.conf.example
