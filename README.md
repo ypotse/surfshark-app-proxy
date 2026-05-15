@@ -30,7 +30,7 @@ Do not commit or share `sg-sng.conf`; it contains VPN credentials.
 This Mac is Apple Silicon, so use the `darwin_arm64` release:
 
 ```sh
-cd /Users/soniachan/Documents/surfshark-vpn-only
+cd /path/to/surfshark-app-proxy
 
 mkdir -p bin tmp
 
@@ -48,14 +48,14 @@ chmod +x bin/wireproxy
 If macOS blocks the downloaded binary, remove its quarantine flag:
 
 ```sh
-xattr -dr com.apple.quarantine /Users/soniachan/Documents/surfshark-vpn-only/bin/wireproxy
+xattr -dr com.apple.quarantine /path/to/surfshark-app-proxy/bin/wireproxy
 ```
 
 Optionally verify the local config. This also resolves the Surfshark hostname,
 so it requires normal DNS/network access:
 
 ```sh
-cd /Users/soniachan/Documents/surfshark-vpn-only
+cd /path/to/surfshark-app-proxy
 ./bin/wireproxy -n -c wireproxy.conf
 ```
 
