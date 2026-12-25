@@ -98,6 +98,7 @@ Your normal macOS network settings stay unchanged.
 ## Included Scripts
 
 - `run-wireproxy.sh`: starts the local Surfshark-backed proxy.
+- `wireproxy-ctl.sh`: shows wireproxy status and stops a running proxy process.
 - `check-proxy.sh`: compares your direct IP with the proxied IP.
 - `claude-vpn.sh`: launches Claude Code through the proxy.
 - `claude-desktop-vpn.sh`: launches Claude Desktop through the proxy.
@@ -163,6 +164,14 @@ Start the local Surfshark-backed proxy:
 ./run-wireproxy.sh
 ```
 
+Check whether `wireproxy` is still running, or stop it after the shell that
+started it is gone:
+
+```sh
+./wireproxy-ctl.sh status
+./wireproxy-ctl.sh stop
+```
+
 Or point it at a config outside the repo:
 
 ```sh
@@ -184,6 +193,15 @@ Launch apps through Surfshark:
 ./codex-vpn.sh
 ./chrome-vpn.sh
 ./brave-vpn.sh
+```
+
+All launchers default to `http://127.0.0.1:25345`. To route any app through a
+separate `wireproxy` instance (for example, a second region on port `25347`),
+override `VPN_HTTP_PROXY`:
+
+```sh
+VPN_HTTP_PROXY=http://127.0.0.1:25347 ./claude-desktop-vpn.sh
+VPN_HTTP_PROXY=http://127.0.0.1:25347 ./brave-vpn.sh
 ```
 
 The browser launchers use separate user data directories, so you may need to sign
